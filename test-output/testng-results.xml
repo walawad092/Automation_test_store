@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="2" total="3" passed="1" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2025-09-10T19:55:10 EET" name="Default suite" finished-at="2025-09-10T19:55:33 EET" duration-ms="22722">
+    <groups>
+    </groups>
+    <test started-at="2025-09-10T19:55:10 EET" name="Default test" finished-at="2025-09-10T19:55:33 EET" duration-ms="22722">
+      <class name="Automation.MyTestCasses">
+        <test-method is-config="true" signature="MySetup()[pri:0, instance:Automation.MyTestCasses@7e7b159b]" started-at="2025-09-10T19:55:10 EET" name="MySetup" finished-at="2025-09-10T19:55:14 EET" duration-ms="3881" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- MySetup -->
+        <test-method signature="SignUpTest()[pri:1, instance:Automation.MyTestCasses@7e7b159b]" started-at="2025-09-10T19:55:14 EET" name="SignUpTest" finished-at="2025-09-10T19:55:33 EET" duration-ms="18724" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- SignUpTest -->
+        <test-method is-config="true" signature="AfterMyTest()[pri:0, instance:Automation.MyTestCasses@7e7b159b]" started-at="2025-09-10T19:55:33 EET" name="AfterMyTest" finished-at="2025-09-10T19:55:33 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- AfterMyTest -->
+      </class> <!-- Automation.MyTestCasses -->
+    </test> <!-- Default test -->
+  </suite> <!-- Default suite -->
+</testng-results>
