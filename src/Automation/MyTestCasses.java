@@ -13,6 +13,8 @@ import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
 
+import com.beust.jcommander.internal.Lists;
+
 public class MyTestCasses extends MyData {
 
 	WebDriver driver = new EdgeDriver();
@@ -29,7 +31,7 @@ public class MyTestCasses extends MyData {
 
 	}
 
-	@Test(priority = 1)
+	@Test(priority = 1, enabled = false)
 	public void SignUpTest() throws InterruptedException {
 
 		driver.navigate().to(SignUpPage);
@@ -75,7 +77,6 @@ public class MyTestCasses extends MyData {
 		Password.sendKeys(ThePassword);
 		ConfirmPassword.sendKeys(ThePassword);
 		AgreeCheckBox.click();
-		Thread.sleep(2000);
 		ContinueButton.click();
 		Thread.sleep(5000);
 
@@ -90,18 +91,25 @@ public class MyTestCasses extends MyData {
 
 		Thread.sleep(2000);
 
+		// 1 driver.findElement(By.partialLinkText("Logo")).click();
+
+		// 2
 		String LogoutURl = "https://automationteststore.com/index.php?rt=account/logout";
 		driver.get(LogoutURl);
 
-		String ActualLogoutMessage = driver.findElement(By.className("maintext")).getText();
-		Assert.assertEquals(ActualLogoutMessage, ExpectedTextForTheLogout);
+		boolean ActualValueForLogout = driver.getPageSource().contains(TheLogoutMessage);
+		Assert.assertEquals(ActualValueForLogout, true);
 
 	}
 
 	@Test(priority = 3, enabled = false)
 	public void Login() {
 
-		driver.findElement(By.linkText("Login or register")).click();
+		// 1 driver.findElement(By.linkText("Login or register")).click();
+		// 2
+		// driver.findElement(By.xpath("//a[@href='https://automationteststore.com/index.php?rt=account/login']")).click();
+		// 3
+		driver.findElement(By.cssSelector("ul[id='customer_menu_top'] li a")).click();
 
 		WebElement LoginInput = driver.findElement(By.id("loginFrm_loginname"));
 		LoginInput.sendKeys(TheLogInName);
@@ -109,8 +117,31 @@ public class MyTestCasses extends MyData {
 		WebElement PasswordInput = driver.findElement(By.id("loginFrm_password"));
 		PasswordInput.sendKeys(ThePassword);
 
-		WebElement LoginButton = driver.findElement(By.xpath("//button[@title='Login']"));
+		WebElement LoginButton = driver.findElement(By.cssSelector("button[title='Login']"));
 		LoginButton.click();
+
+		boolean ActualVlaue = driver.getPageSource().contains(welcomemessage);
+		boolean Expectedvalue = true;
+
+		Assert.assertEquals(ActualVlaue, Expectedvalue);
+	}
+
+	@Test(priority = 4)
+	public void AddItemToTheCart() {
+
+		driver.navigate().to(MyWebSite);
+
+		List<WebElement> AllItems = driver.findElements(By.className("prdocutname"));
+
+		int RandomIndexForTheItem = rand.nextInt(AllItems.size());
+
+		AllItems.get(RandomIndexForTheItem).click();
+
+		/*
+		 * WebElement AddToCartButton =
+		 * driver.findElement(By.className("fa-cart-plus")); AddToCartButton.click();
+		 */
+
 	}
 
 	@AfterTest

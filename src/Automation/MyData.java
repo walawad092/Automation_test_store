@@ -33,4 +33,8 @@ public class MyData {
 	String ExpectedTextForTheSignUp = "YOUR ACCOUNT HAS BEEN CREATED!";
 	
 	String ExpectedTextForTheLogout = "ACCOUNT LOGOUT";
+	
+	String TheLogoutMessage ="You have been logged off your account. It is now safe to leave the computer.";
+	
+	String welcomemessage = "Welcome back "+TheFirstName;
 }
