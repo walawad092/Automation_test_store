@@ -135,19 +135,46 @@ public class MyTestCasses extends MyData {
 
 		int RandomIndexForTheItem = rand.nextInt(AllItems.size());
 
-		AllItems.get(RandomIndexForTheItem).click();
+		AllItems.get(9).click();
+		
+//		Logic One
+//		if (driver.getCurrentUrl().contains("product_id=116")) {
+//			
+//			WebElement AvailbleOption = driver.findElement(By.id("option344747"));
+//			AvailbleOption.click();
+//			
+//		}
+		
+//		Second Logic
+		while (driver.getPageSource().contains("Out of Stock") || driver.getCurrentUrl().contains("product_id=116")) {
+			
+			driver.navigate().back();
+			
+			List<WebElement> AlternativeItems = driver.findElements(By.className("prdocutname"));
+			
+			int AlternativeItem = rand.nextInt(AlternativeItems.size());
+			
+			if (AlternativeItem == 15) {
+				
+				AlternativeItem = rand.nextInt(AlternativeItems.size()-1);
+				
+			}
+			
+			AlternativeItems.get(AlternativeItem).click();
+			
+		}
 
-		/*
-		 * WebElement AddToCartButton =
-		 * driver.findElement(By.className("fa-cart-plus")); AddToCartButton.click();
-		 */
+		WebElement AddToCartButton = driver.findElement(By.cssSelector(".cart"));
+		AddToCartButton.click();
 
 	}
 
 	@AfterTest
 	public void AfterMyTest() {
 
-		// driver.close();
+//		driver.close();
+		
+//		driver.quit();
 
 	}
 
