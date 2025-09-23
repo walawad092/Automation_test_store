@@ -6,7 +6,7 @@
       <class name="Automation.MyTestCasses">
         <methods>
           <include name="MySetup"/>
-          <include name="AddItemToTheCart"/>
+          <include name="Login"/>
           <include name="AfterMyTest"/>
         </methods>
       </class> <!-- Automation.MyTestCasses -->

@@ -1,8 +1,13 @@
 package Automation;
 
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.Statement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.time.Duration;
 import java.util.List;
-
+import java.util.Random;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -13,28 +18,93 @@ import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
 
-import com.beust.jcommander.internal.Lists;
-
 public class MyTestCasses extends MyData {
 
-	WebDriver driver = new EdgeDriver();
-	String MyWebSite = "https://automationteststore.com/";
-
-	String SignUpPage = "https://automationteststore.com/index.php?rt=account/create";
-
 	@BeforeTest
-	public void MySetup() {
+	public void MySetup() throws SQLException {
+
+		con = DriverManager.getConnection("jdbc:mysql://localhost:3306/classicmodels", "root", "root");
+
+		driver.get(MyWebSite);
+
+		driver.manage().window().maximize();
 
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(3));
-		driver.get(MyWebSite);
-		driver.manage().window().maximize();
 
 	}
 
-	@Test(priority = 1, enabled = false)
+	@Test(priority = 1)
+	public void AddNewRecord() throws SQLException {
+
+		String query = "INSERT INTO customers (customerNumber,customerName,contactLastName,contactFirstName,phone,addressLine1,city,postalCode,country,salesRepEmployeeNumber,creditLimit) VALUES (999,'Abc Company','ali','ahmad','962797700235','123 Main St','Los Angeles',69541,'Spain', 1370, 50000.00)";
+
+		stmt = con.createStatement();
+
+		int rowInserted = stmt.executeUpdate(query);
+
+	}
+
+	@Test(priority = 3)
+	public void ReadData() throws SQLException {
+
+		String query = "select * from customers where customerNumber = 999";
+
+		stmt = con.createStatement();
+
+		rs = stmt.executeQuery(query);
+
+		System.out.println(rs);
+
+		while (rs.next()) {
+
+			int customerNumberInDataBase = rs.getInt("customerNumber");
+
+			CustomerFirstNameInDataBase = rs.getString("contactFirstName").toString().trim();
+//			trim(); delete the blank at the end .
+
+			CustomerLastNameInDataBase = rs.getString("contactLastName").toString().trim();
+
+			email = CustomerFirstNameInDataBase + CustomerLastNameInDataBase + randomNumberForTheEmail + "@gmail.com";
+
+			address = rs.getString("addressLine1").toString().trim();
+
+			CustomerCountryInDataBase = rs.getString("country").toString().trim();
+
+			ThePostalcode = rs.getString("postalCode").toString().trim();
+
+			loginName = CustomerFirstNameInDataBase + CustomerLastNameInDataBase;
+
+		}
+
+	}
+
+	@Test(priority = 2)
+	public void UpdateData() throws SQLException {
+
+		String query = "UPDATE customers SET contactLastName = 'assad' WHERE customerNumber = 999";
+
+		stmt = con.createStatement();
+
+		int rowInserted = stmt.executeUpdate(query);
+
+	}
+
+	@Test(priority = 4)
+	public void DeleteData() throws SQLException {
+
+		String query = "delete from customers where customerNumber =999";
+
+		stmt = con.createStatement();
+
+		int rowInserted = stmt.executeUpdate(query);
+
+	}
+
+	@Test(priority = 5, enabled = true)
 	public void SignUpTest() throws InterruptedException {
 
 		driver.navigate().to(SignUpPage);
+
 		// WebElements
 		WebElement FirstName = driver.findElement(By.id("AccountFrm_firstname"));
 		WebElement LastName = driver.findElement(By.id("AccountFrm_lastname"));
@@ -52,10 +122,10 @@ public class MyTestCasses extends MyData {
 		Select MySelectElementForState = new Select(State);
 
 		List<WebElement> AllTheStates = State.findElements(By.tagName("option"));
-		String TheCity = AllTheStates.get(TheSelectStateIndex).getText();
+		String TheCity = AllTheStates.get(1).getText();
 
 		WebElement City = driver.findElement(By.id("AccountFrm_city"));
-		MySelectElementForState.selectByIndex(TheSelectStateIndex);
+		MySelectElementForState.selectByIndex(1);
 		City.sendKeys(TheCity);
 
 		WebElement PostalCodeInput = driver.findElement(By.id("AccountFrm_postcode"));
@@ -66,16 +136,16 @@ public class MyTestCasses extends MyData {
 		WebElement ContinueButton = driver.findElement(By.xpath("//button[@title='Continue']"));
 
 		// Actions
-		FirstName.sendKeys(TheFirstName);
-		LastName.sendKeys(TheLastName);
-		Email.sendKeys(TheEmail);
+		FirstName.sendKeys(CustomerFirstNameInDataBase);
+		LastName.sendKeys(CustomerLastNameInDataBase);
+		Email.sendKeys(email);
 		Telephone.sendKeys(TheTelephone);
 		Fax.sendKeys(TheFaxNumber);
-		Address1.sendKeys(TheAddress1);
-		PostalCodeInput.sendKeys(ThePostalCode);
-		LoginName.sendKeys(TheLogInName);
-		Password.sendKeys(ThePassword);
-		ConfirmPassword.sendKeys(ThePassword);
+		Address1.sendKeys(address);
+		PostalCodeInput.sendKeys(ThePostalcode);
+		LoginName.sendKeys(loginName + randomNumberForTheEmail);
+		Password.sendKeys(password);
+		ConfirmPassword.sendKeys(password);
 		AgreeCheckBox.click();
 		ContinueButton.click();
 		Thread.sleep(5000);
@@ -86,7 +156,7 @@ public class MyTestCasses extends MyData {
 
 	}
 
-	@Test(priority = 2, enabled = false)
+	@Test(priority = 6, enabled = false)
 	public void Logout() throws InterruptedException {
 
 		Thread.sleep(2000);
@@ -97,25 +167,25 @@ public class MyTestCasses extends MyData {
 		String LogoutURl = "https://automationteststore.com/index.php?rt=account/logout";
 		driver.get(LogoutURl);
 
-		boolean ActualValueForLogout = driver.getPageSource().contains(TheLogoutMessage);
+		boolean ActualValueForLogout = driver.getPageSource().contains(ExpectedTextForTheLogout);
 		Assert.assertEquals(ActualValueForLogout, true);
 
 	}
 
-	@Test(priority = 3, enabled = false)
+	@Test(priority = 7, enabled = false)
 	public void Login() {
 
-		// 1 driver.findElement(By.linkText("Login or register")).click();
-		// 2
-		// driver.findElement(By.xpath("//a[@href='https://automationteststore.com/index.php?rt=account/login']")).click();
-		// 3
+//		 1 driver.findElement(By.linkText("Login or register")).click();
+//		 2
+//		 driver.findElement(By.xpath("//a[@href='https://automationteststore.com/index.php?rt=account/login']")).click();
+//		 3
 		driver.findElement(By.cssSelector("ul[id='customer_menu_top'] li a")).click();
 
 		WebElement LoginInput = driver.findElement(By.id("loginFrm_loginname"));
-		LoginInput.sendKeys(TheLogInName);
+		LoginInput.sendKeys(loginName);
 
 		WebElement PasswordInput = driver.findElement(By.id("loginFrm_password"));
-		PasswordInput.sendKeys(ThePassword);
+		PasswordInput.sendKeys(password);
 
 		WebElement LoginButton = driver.findElement(By.cssSelector("button[title='Login']"));
 		LoginButton.click();
@@ -126,46 +196,55 @@ public class MyTestCasses extends MyData {
 		Assert.assertEquals(ActualVlaue, Expectedvalue);
 	}
 
-	@Test(priority = 4)
+	@Test(priority = 4, enabled = false)
 	public void AddItemToTheCart() {
 
 		driver.navigate().to(MyWebSite);
 
-		List<WebElement> AllItems = driver.findElements(By.className("prdocutname"));
+		Random rand = new Random();
 
-		int RandomIndexForTheItem = rand.nextInt(AllItems.size());
+//		max 10 attemps here we can increase momkin 16
+		for (int i = 0; i < 10; i++) {
 
-		AllItems.get(9).click();
-		
-//		Logic One
-//		if (driver.getCurrentUrl().contains("product_id=116")) {
-//			
-//			WebElement AvailbleOption = driver.findElement(By.id("option344747"));
-//			AvailbleOption.click();
-//			
-//		}
-		
-//		Second Logic
-		while (driver.getPageSource().contains("Out of Stock") || driver.getCurrentUrl().contains("product_id=116")) {
-			
-			driver.navigate().back();
-			
-			List<WebElement> AlternativeItems = driver.findElements(By.className("prdocutname"));
-			
-			int AlternativeItem = rand.nextInt(AlternativeItems.size());
-			
-			if (AlternativeItem == 15) {
-				
-				AlternativeItem = rand.nextInt(AlternativeItems.size()-1);
-				
+//			pick a random item and open it
+			List<WebElement> Items = driver.findElements(By.className("prdocutname"));
+
+			int randomItem = rand.nextInt(Items.size());
+
+			Items.get(randomItem).click();
+
+//			Check Availability
+			boolean OutOfStock = driver.getPageSource().contains("Out of Stock");
+			boolean BlockedProduct = driver.getCurrentUrl().contains("product_id=116");
+
+			if (!OutOfStock && !BlockedProduct) {
+
+				driver.findElement(By.cssSelector(".cart")).click();
+				System.out.println("Added to cart : " + driver.getCurrentUrl());
+				return; // success
 			}
-			
-			AlternativeItems.get(AlternativeItem).click();
-			
+
+//			try again
+			driver.navigate().back();
 		}
 
-		WebElement AddToCartButton = driver.findElement(By.cssSelector(".cart"));
-		AddToCartButton.click();
+		throw new RuntimeException("No in-stock item found after 10 attemps ");
+
+	}
+
+	@Test(priority = 8, enabled = false)
+	public void CheckoutButton() {
+
+		WebElement CheckoutButton = driver.findElement(By.id("cart_checkout1"));
+		CheckoutButton.click();
+
+		WebElement ConfirmOrderButton = driver.findElement(By.id("checkout_btn"));
+		ConfirmOrderButton.click();
+
+		boolean ActualValue = driver.getPageSource().contains(ExpectedTextForCheckout);
+		boolean Expectedvalue = true;
+
+		Assert.assertEquals(ActualValue, Expectedvalue);
 
 	}
 
@@ -173,7 +252,7 @@ public class MyTestCasses extends MyData {
 	public void AfterMyTest() {
 
 //		driver.close();
-		
+
 //		driver.quit();
 
 	}

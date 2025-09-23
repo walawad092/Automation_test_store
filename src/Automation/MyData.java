@@ -1,40 +1,64 @@
 package Automation;
 
+import java.sql.Connection;
+import java.sql.ResultSet;
+import java.sql.Statement;
 import java.util.Random;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.edge.EdgeDriver;
 
 public class MyData {
 
+	WebDriver driver = new EdgeDriver();
+
+//	global variables to be used later 
+	String MyWebSite = "https://automationteststore.com/";
+
+	String SignUpPage = "https://automationteststore.com/index.php?rt=account/create";
+
+	Connection con;
+
+	Statement stmt;
+
+	ResultSet rs;
+
 	Random rand = new Random();
 
-	String[] FirstNames = { "Shatha", "Zainab", "Ayham", "Abdulrahman", "Ammar", "Sana", "Khaled" };
-	String[] LastNames = { "Mohammed", "Mahmoud", "Ali", "Omar", "Anas", "Rami" };
+	String CustomerFirstNameInDataBase;
 
-	int randimNumberForTheEmail = rand.nextInt(19845);
+	String CustomerLastNameInDataBase;
 
-	String Domain = "@gmail.com";
+	String email;
+	
+	String TheTelephone = "0788635844";
+	
+	String TheFaxNumber = "123456";
 
-	int randomFirstNamesIndex = rand.nextInt(FirstNames.length);
-	int randomLastNamesIndex = rand.nextInt(LastNames.length);
+	int randomNumberForTheEmail1 = rand.nextInt(54789);
 
-	String TheFirstName = FirstNames[randomFirstNamesIndex];
-	String TheLastName = LastNames[randomLastNamesIndex];
-	String TheEmail = TheFirstName + TheLastName + randimNumberForTheEmail + Domain;
-	String TheTelephone = "962781234567";
-	String TheFaxNumber = "123456789";
-	String TheAddress1 = "Amman- Jordan";
+	int randomNumberForTheEmail2 = rand.nextInt(5472);
 
-	int TheSelectStateIndex = rand.nextInt(1, 10);
+	int randomNumberForTheEmail3 = rand.nextInt(1600);
 
-	String ThePostalCode = "19880";
+	int randomNumberForTheEmail = randomNumberForTheEmail1 * randomNumberForTheEmail2 - randomNumberForTheEmail3;
 
-	String TheLogInName = TheFirstName + TheLastName + randimNumberForTheEmail;
-	String ThePassword = "P@ssw0rd"; // Password Complex = "P@ssw0rd" OR "P@$$w0rd"
+	String address;
+
+	String ThePostalcode;
+
+	String CustomerCountryInDataBase;
+
+	String loginName;
+
+	String password = "123!@#P@ssw0rd"; // Password Complex = "P@ssw0rd" OR "P@$$w0rd"
 
 	String ExpectedTextForTheSignUp = "YOUR ACCOUNT HAS BEEN CREATED!";
 	
-	String ExpectedTextForTheLogout = "ACCOUNT LOGOUT";
+	String ExpectedTextForTheLogout = " Account Logout";
 	
-	String TheLogoutMessage ="You have been logged off your account. It is now safe to leave the computer.";
+	String welcomemessage = "Welcome back " + CustomerFirstNameInDataBase;
 	
-	String welcomemessage = "Welcome back "+TheFirstName;
+	String ExpectedTextForCheckout = "";
+
 }
